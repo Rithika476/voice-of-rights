@@ -1,0 +1,466 @@
+{
+  "info": {
+    "_postman_id": "voice-of-rights-api-v1",
+    "name": "Voice of Rights API",
+    "description": "Complete API collection for Voice of Rights platform. Base URL: http://localhost:5000\n\nEndpoints covered:\n- Health Checks\n- Legal Rights (CRUD + Search + Filter + Pagination)\n- Government Schemes (CRUD + Search + Filter)\n- Emergency Helplines (CRUD + Search)\n- FAQs (CRUD + Search + Tags)\n- Translations (Upsert + Verify)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1", "type": "string" },
+    { "key": "legalRightId", "value": "", "type": "string" },
+    { "key": "schemeId", "value": "", "type": "string" },
+    { "key": "helplineId", "value": "", "type": "string" },
+    { "key": "faqId", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "🏥 Health Checks",
+      "item": [
+        {
+          "name": "Full Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health",
+            "description": "Returns full health status including MongoDB connection state, process stats, and response time."
+          }
+        },
+        {
+          "name": "Ping (Liveness)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health/ping",
+            "description": "Lightweight liveness check — returns immediately without DB query."
+          }
+        },
+        {
+          "name": "DB Readiness",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health/db",
+            "description": "MongoDB-specific readiness check."
+          }
+        }
+      ]
+    },
+    {
+      "name": "⚖️ Legal Rights",
+      "item": [
+        {
+          "name": "Get All Legal Rights",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/legal-rights?page=1&limit=10&sort=order",
+              "host": ["{{baseUrl}}"],
+              "path": ["legal-rights"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sort", "value": "order" }
+              ]
+            },
+            "description": "Get all legal rights with pagination."
+          }
+        },
+        {
+          "name": "Search Legal Rights",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/legal-rights?search=domestic violence",
+              "host": ["{{baseUrl}}"],
+              "path": ["legal-rights"],
+              "query": [{ "key": "search", "value": "domestic violence" }]
+            },
+            "description": "Full-text search across title, description, and rights explained."
+          }
+        },
+        {
+          "name": "Filter by Category",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/legal-rights?category=Domestic Violence",
+              "host": ["{{baseUrl}}"],
+              "path": ["legal-rights"],
+              "query": [{ "key": "category", "value": "Domestic Violence" }]
+            }
+          }
+        },
+        {
+          "name": "Get Legal Right Categories",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/legal-rights/categories"
+          }
+        },
+        {
+          "name": "Get Legal Right by Slug",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/legal-rights/slug/protection-from-domestic-violence"
+          }
+        },
+        {
+          "name": "Get Legal Right by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/legal-rights/{{legalRightId}}",
+            "description": "Set legalRightId variable from a previous GET response."
+          }
+        },
+        {
+          "name": "Create Legal Right",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/legal-rights",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slug\": \"test-right\",\n  \"category\": \"Legal Aid\",\n  \"title\": \"Test Legal Right\",\n  \"description\": \"This is a test legal right created via Postman.\",\n  \"rightsExplained\": [\"Test right one\", \"Test right two\"],\n  \"relatedActs\": [\"Test Act, 2024\"],\n  \"icon\": \"Scale\",\n  \"color\": \"#7C3AED\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Legal Right",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/legal-rights/{{legalRightId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated description via Postman.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Soft Delete Legal Right",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/legal-rights/{{legalRightId}}",
+            "description": "Sets isActive=false. Pass ?hard=true for permanent deletion."
+          }
+        },
+        {
+          "name": "Hard Delete Legal Right",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{baseUrl}}/legal-rights/{{legalRightId}}?hard=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["legal-rights", "{{legalRightId}}"],
+              "query": [{ "key": "hard", "value": "true" }]
+            },
+            "description": "Permanently deletes the document. Returns 204 No Content."
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏛️ Government Schemes",
+      "item": [
+        {
+          "name": "Get All Schemes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/schemes?page=1&limit=10&sort=order",
+              "host": ["{{baseUrl}}"],
+              "path": ["schemes"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "sort", "value": "order" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Search Schemes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/schemes?search=LPG gas women",
+              "host": ["{{baseUrl}}"],
+              "path": ["schemes"],
+              "query": [{ "key": "search", "value": "LPG gas women" }]
+            }
+          }
+        },
+        {
+          "name": "Filter Central Schemes",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/schemes?type=Central",
+              "host": ["{{baseUrl}}"],
+              "path": ["schemes"],
+              "query": [{ "key": "type", "value": "Central" }]
+            }
+          }
+        },
+        {
+          "name": "Filter by Category",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/schemes?category=Financial Assistance",
+              "host": ["{{baseUrl}}"],
+              "path": ["schemes"],
+              "query": [{ "key": "category", "value": "Financial Assistance" }]
+            }
+          }
+        },
+        {
+          "name": "Get Scheme Categories",
+          "request": { "method": "GET", "url": "{{baseUrl}}/schemes/categories" }
+        },
+        {
+          "name": "Get States with Schemes",
+          "request": { "method": "GET", "url": "{{baseUrl}}/schemes/states" }
+        },
+        {
+          "name": "Get Scheme by Slug",
+          "request": { "method": "GET", "url": "{{baseUrl}}/schemes/slug/pradhan-mantri-ujjwala-yojana" }
+        },
+        {
+          "name": "Get Scheme by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/schemes/{{schemeId}}" }
+        },
+        {
+          "name": "Create Scheme",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/schemes",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"slug\": \"test-scheme\",\n  \"name\": \"Test Welfare Scheme\",\n  \"shortName\": \"TWS\",\n  \"description\": \"A test government welfare scheme for women.\",\n  \"type\": \"Central\",\n  \"category\": \"Financial Assistance\",\n  \"eligibility\": [\"Women above 18 years\"],\n  \"benefits\": [\"Test benefit one\"],\n  \"requiredDocuments\": [\"Aadhaar Card\"],\n  \"applicationProcess\": [\"Visit nearest office\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Scheme",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/schemes/{{schemeId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"description\": \"Updated scheme description.\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Scheme",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/schemes/{{schemeId}}" }
+        }
+      ]
+    },
+    {
+      "name": "📞 Helplines",
+      "item": [
+        {
+          "name": "Get All Helplines",
+          "request": { "method": "GET", "url": "{{baseUrl}}/helplines?sort=order" }
+        },
+        {
+          "name": "Search Helplines",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/helplines?search=domestic violence",
+              "host": ["{{baseUrl}}"],
+              "path": ["helplines"],
+              "query": [{ "key": "search", "value": "domestic violence" }]
+            }
+          }
+        },
+        {
+          "name": "Filter by Category",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/helplines?category=Women",
+              "host": ["{{baseUrl}}"],
+              "path": ["helplines"],
+              "query": [{ "key": "category", "value": "Women" }]
+            }
+          }
+        },
+        {
+          "name": "Filter Toll-Free Only",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/helplines?isTollFree=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["helplines"],
+              "query": [{ "key": "isTollFree", "value": "true" }]
+            }
+          }
+        },
+        {
+          "name": "Get Helpline Categories",
+          "request": { "method": "GET", "url": "{{baseUrl}}/helplines/categories" }
+        },
+        {
+          "name": "Get Helpline by ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/helplines/{{helplineId}}" }
+        },
+        {
+          "name": "Create Helpline",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/helplines",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Helpline\",\n  \"number\": \"999\",\n  \"description\": \"A test helpline for API testing.\",\n  \"category\": \"Other\",\n  \"availability\": \"24x7\",\n  \"isTollFree\": true,\n  \"isNational\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Helpline",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/helplines/{{helplineId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"availability\": \"9 AM – 9 PM\"\n}" }
+          }
+        },
+        {
+          "name": "Delete Helpline",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/helplines/{{helplineId}}" }
+        }
+      ]
+    },
+    {
+      "name": "❓ FAQs",
+      "item": [
+        {
+          "name": "Get All FAQs",
+          "request": { "method": "GET", "url": "{{baseUrl}}/faqs?sort=order" }
+        },
+        {
+          "name": "Search FAQs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/faqs?search=maternity leave",
+              "host": ["{{baseUrl}}"],
+              "path": ["faqs"],
+              "query": [{ "key": "search", "value": "maternity leave" }]
+            }
+          }
+        },
+        {
+          "name": "Filter by Category",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/faqs?category=Legal Rights",
+              "host": ["{{baseUrl}}"],
+              "path": ["faqs"],
+              "query": [{ "key": "category", "value": "Legal Rights" }]
+            }
+          }
+        },
+        {
+          "name": "Get FAQ Categories",
+          "request": { "method": "GET", "url": "{{baseUrl}}/faqs/categories" }
+        },
+        {
+          "name": "Get FAQ Tags",
+          "request": { "method": "GET", "url": "{{baseUrl}}/faqs/tags" }
+        },
+        {
+          "name": "Get FAQ by ID (increments views)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/faqs/{{faqId}}" }
+        },
+        {
+          "name": "Create FAQ",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/faqs",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"What is the women helpline number in India?\",\n  \"answer\": \"The Women Helpline number across India is 181. It is available 24x7 and is a toll-free number.\",\n  \"category\": \"Helplines\",\n  \"tags\": [\"helpline\", \"181\", \"emergency\"]\n}"
+            }
+          }
+        },
+        {
+          "name": "Update FAQ",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/faqs/{{faqId}}",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"answer\": \"Updated answer via Postman.\"\n}" }
+          }
+        },
+        {
+          "name": "Delete FAQ",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/faqs/{{faqId}}" }
+        }
+      ]
+    },
+    {
+      "name": "🌍 Translations",
+      "item": [
+        {
+          "name": "Upsert Translation",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/translations",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"contentType\": \"legal_right\",\n  \"contentId\": \"{{legalRightId}}\",\n  \"language\": \"hi\",\n  \"translatedData\": {\n    \"title\": \"घरेलू हिंसा से सुरक्षा\",\n    \"description\": \"महिला घरेलू हिंसा कानून 2005 के तहत सुरक्षा।\"\n  },\n  \"translatedBy\": \"manual\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Translations for Content",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/translations/legal_right/{{legalRightId}}"
+          }
+        },
+        {
+          "name": "Get Translation by Language",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/translations/legal_right/{{legalRightId}}/hi"
+          }
+        },
+        {
+          "name": "Verify Translation",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/translations/TRANSLATION_ID_HERE/verify"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🧪 Error Cases",
+      "item": [
+        {
+          "name": "404 — Invalid Route",
+          "request": { "method": "GET", "url": "{{baseUrl}}/nonexistent-route" }
+        },
+        {
+          "name": "Invalid ID Format",
+          "request": { "method": "GET", "url": "{{baseUrl}}/legal-rights/invalid-id-123" }
+        },
+        {
+          "name": "Missing Required Fields (POST)",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/legal-rights",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{}" }
+          }
+        }
+      ]
+    }
+  ]
+}

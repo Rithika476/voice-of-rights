@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base Reset & Defaults ─────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply font-sans bg-neutral-950 text-white antialiased;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* Focus ring — accessible and on-brand */
+  :focus-visible {
+    @apply outline-none ring-2 ring-purple-500 ring-offset-2 ring-offset-neutral-950;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-neutral-900;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-purple-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-purple-500;
+  }
+
+  /* Selection color */
+  ::selection {
+    @apply bg-purple-700/40 text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  img {
+    @apply max-w-full;
+  }
+}
+
+/* ── Component Layer ───────────────────────────────────────────── */
+@layer components {
+
+  /* ── Layout ─────────────────────────────────────────────────── */
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-spacing {
+    @apply py-12 sm:py-16 lg:py-20;
+  }
+
+  /* ── Glassmorphism Card ──────────────────────────────────────── */
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300
+           hover:bg-white/8 hover:border-purple-500/30
+           hover:shadow-card-hover hover:-translate-y-0.5;
+  }
+
+  /* ── Gradient Surface ────────────────────────────────────────── */
+  .gradient-surface {
+    background: linear-gradient(
+      135deg,
+      rgba(124, 58, 237, 0.06) 0%,
+      rgba(37, 99, 235, 0.06) 100%
+    );
+    @apply border border-white/5 rounded-2xl;
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────────── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2
+           font-medium rounded-xl transition-all duration-200
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-purple-500 focus-visible:ring-offset-2
+           focus-visible:ring-offset-neutral-950
+           disabled:opacity-50 disabled:cursor-not-allowed
+           select-none cursor-pointer;
+  }
+
+  .btn-sm   { @apply btn px-3 py-1.5 text-sm; }
+  .btn-md   { @apply btn px-4 py-2   text-sm; }
+  .btn-lg   { @apply btn px-6 py-3   text-base; }
+  .btn-xl   { @apply btn px-8 py-4   text-lg; }
+
+  .btn-primary {
+    @apply bg-gradient-brand text-white shadow-glow
+           hover:opacity-90 hover:shadow-glow hover:-translate-y-0.5
+           active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply bg-white/10 text-white border border-white/20
+           hover:bg-white/15 hover:border-white/30
+           active:bg-white/8;
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-purple-400 border border-purple-500/50
+           hover:bg-purple-500/10 hover:border-purple-400
+           active:bg-purple-500/20;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-neutral-300
+           hover:bg-white/8 hover:text-white
+           active:bg-white/5;
+  }
+
+  .btn-danger {
+    @apply bg-red-600/20 text-red-400 border border-red-500/30
+           hover:bg-red-600/30 hover:border-red-400;
+  }
+
+  /* ── Badge ───────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-0.5
+           text-xs font-medium rounded-full;
+  }
+
+  .badge-purple  { @apply badge bg-purple-500/15 text-purple-300 border border-purple-500/25; }
+  .badge-blue    { @apply badge bg-blue-500/15   text-blue-300   border border-blue-500/25;   }
+  .badge-green   { @apply badge bg-green-500/15  text-green-300  border border-green-500/25;  }
+  .badge-amber   { @apply badge bg-amber-500/15  text-amber-300  border border-amber-500/25;  }
+  .badge-red     { @apply badge bg-red-500/15    text-red-300    border border-red-500/25;    }
+  .badge-neutral { @apply badge bg-white/10      text-neutral-300 border border-white/10;     }
+
+  /* ── Input ───────────────────────────────────────────────────── */
+  .input-base {
+    @apply w-full bg-white/5 border border-white/15 rounded-xl
+           px-4 py-3 text-white placeholder-neutral-500
+           focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/50
+           transition-all duration-200;
+  }
+
+  /* ── Section Title ───────────────────────────────────────────── */
+  .section-title {
+    @apply text-3xl sm:text-4xl font-bold text-white tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-neutral-400 text-lg leading-relaxed;
+  }
+
+  /* ── Divider ─────────────────────────────────────────────────── */
+  .divider {
+    @apply border-t border-white/8;
+  }
+
+  /* ── Gradient text ───────────────────────────────────────────── */
+  .gradient-text {
+    @apply bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent;
+  }
+
+  /* ── Nav link ────────────────────────────────────────────────── */
+  .nav-link {
+    @apply text-neutral-400 hover:text-white transition-colors duration-200
+           text-sm font-medium relative;
+  }
+
+  .nav-link-active {
+    @apply text-white;
+  }
+}
+
+/* ── Utility Layer ─────────────────────────────────────────────── */
+@layer utilities {
+  .bg-white\/8  { background-color: rgba(255,255,255,0.08); }
+  .bg-purple-dot {
+    background-image: radial-gradient(rgba(124,58,237,0.15) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Shimmer skeleton */
+  .skeleton {
+    @apply bg-white/8 rounded-xl animate-pulse;
+  }
+
+  /* Text balance for headings */
+  .text-balance { text-wrap: balance; }
+}
